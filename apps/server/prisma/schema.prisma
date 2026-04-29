@@ -1,0 +1,111 @@
+// Prisma schema — rf-cn-tourism
+// Модели для турагентства РФ ↔ Китай.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum Direction {
+  RU_TO_CN
+  CN_TO_RU
+}
+
+enum BookingStatus {
+  NEW
+  CONTACTED
+  CONFIRMED
+  CANCELLED
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String
+  role      Role     @default(USER)
+  avatarUrl String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("users")
+}
+
+model Destination {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  country     String   // "Россия" | "Китай"
+  summary     String
+  description String
+  heroImage   String?
+  tours       Tour[]   @relation("TourDestinations")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("destinations")
+}
+
+model Tour {
+  id           String        @id @default(cuid())
+  slug         String        @unique
+  title        String
+  subtitle     String
+  summary      String
+  description  String
+  direction    Direction
+  durationDays Int
+  priceRub     Int
+  heroImage    String
+  featured     Boolean       @default(false)
+  highlights   String[]
+  itinerary    Json          // [{ day: 1, title: "Прибытие", body: "..." }, ...]
+  includes     String[]
+  excludes     String[]
+  destinations Destination[] @relation("TourDestinations")
+  images       TourImage[]
+  bookings     Booking[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@map("tours")
+}
+
+model TourImage {
+  id      String @id @default(cuid())
+  url     String
+  alt     String
+  order   Int    @default(0)
+  tourId  String
+  tour    Tour   @relation(fields: [tourId], references: [id], onDelete: Cascade)
+
+  @@index([tourId])
+  @@map("tour_images")
+}
+
+model Booking {
+  id        String        @id @default(cuid())
+  name      String
+  phone     String
+  email     String
+  people    Int           @default(1)
+  comment   String?
+  status    BookingStatus @default(NEW)
+  tourId    String?
+  tour      Tour?         @relation(fields: [tourId], references: [id], onDelete: SetNull)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([status])
+  @@index([createdAt])
+  @@map("bookings")
+}
