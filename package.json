@@ -1,0 +1,32 @@
+{
+  "name": "rf-cn-tourism",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Сайт турагентства РФ ↔ Китай: каталог туров + форма заявки. Next.js + Express + Prisma.",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm-run-all --parallel dev:server dev:web",
+    "dev:web": "npm run dev -w @rfcn/web",
+    "dev:server": "npm run dev -w @rfcn/server",
+    "build": "npm-run-all build:server build:web",
+    "build:web": "npm run build -w @rfcn/web",
+    "build:server": "npm run build -w @rfcn/server",
+    "lint": "npm-run-all lint:server lint:web",
+    "lint:web": "npm run lint -w @rfcn/web",
+    "lint:server": "npm run lint -w @rfcn/server",
+    "typecheck": "npm-run-all typecheck:server typecheck:web",
+    "typecheck:web": "npm run typecheck -w @rfcn/web",
+    "typecheck:server": "npm run typecheck -w @rfcn/server",
+    "db:generate": "npm run db:generate -w @rfcn/server",
+    "db:migrate": "npm run db:migrate -w @rfcn/server",
+    "db:seed": "npm run db:seed -w @rfcn/server"
+  },
+  "devDependencies": {
+    "npm-run-all": "^4.1.5"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
