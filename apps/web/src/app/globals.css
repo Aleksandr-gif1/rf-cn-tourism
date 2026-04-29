@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  html,
+  body {
+    @apply bg-ink-900 text-white antialiased;
+  }
+
+  body {
+    background:
+      radial-gradient(1000px 600px at 85% -10%, rgba(255, 59, 59, 0.12), transparent 60%),
+      radial-gradient(800px 500px at -10% 110%, rgba(225, 29, 72, 0.1), transparent 60%),
+      #0a0a0a;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: rgba(255, 59, 59, 0.35);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgba(255, 59, 59, 0.55);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #232323;
+    border-radius: 8px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2b2b2b;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/[0.03] border border-white/[0.06] backdrop-blur-md;
+  }
+
+  .glass-strong {
+    @apply bg-white/[0.05] border border-white/[0.08] backdrop-blur-xl;
+  }
+
+  .hairline {
+    @apply border-white/[0.06];
+  }
+
+  .text-muted {
+    @apply text-white/60;
+  }
+  .text-subtle {
+    @apply text-white/40;
+  }
+}
